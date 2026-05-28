@@ -38,8 +38,8 @@ const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
 
 const tabVariants = {
   initial: { opacity: 0, y: 12, scale: 0.98 },
-  animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: "easeOut" } },
-  exit: { opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.2 } },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: -8, scale: 0.98 },
 };
 
 export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProps) {
@@ -163,7 +163,15 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
 
         {/* Tests Tab */}
         {activeTab === 'tests' && (
-          <motion.div key="tests" variants={tabVariants} initial="initial" animate="animate" exit="exit" className="flex flex-col gap-3">
+          <motion.div 
+            key="tests" 
+            variants={tabVariants} 
+            initial="initial" 
+            animate="animate" 
+            exit="exit" 
+            transition={{ duration: 0.3 }}
+            className="flex flex-col gap-3"
+          >
             {/* Filter pills */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -206,7 +214,7 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
 
         {/* Runner Tab */}
         {activeTab === 'runner' && (
-          <motion.div key="runner" variants={tabVariants} initial="initial" animate="animate" exit="exit">
+          <motion.div key="runner" variants={tabVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }}>
             <div className="glass rounded-xl p-4 border border-white/5">
               <div className="flex items-center gap-2 mb-4">
                 <motion.div
@@ -225,7 +233,7 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
 
         {/* Heatmap Tab */}
         {activeTab === 'heatmap' && (
-          <motion.div key="heatmap" variants={tabVariants} initial="initial" animate="animate" exit="exit">
+          <motion.div key="heatmap" variants={tabVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }}>
             <div className="glass rounded-xl p-4 border border-white/5">
               <CoverageHeatmap result={result} />
             </div>
@@ -234,7 +242,7 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
 
         {/* Insights Tab */}
         {activeTab === 'insights' && (
-          <motion.div key="insights" variants={tabVariants} initial="initial" animate="animate" exit="exit" className="flex flex-col gap-3">
+          <motion.div key="insights" variants={tabVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className="flex flex-col gap-3">
             {result.analysisInsights.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, x: -10 }}
@@ -330,7 +338,7 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
 
         {/* Export Tab */}
         {activeTab === 'export' && (
-          <motion.div key="export" variants={tabVariants} initial="initial" animate="animate" exit="exit">
+          <motion.div key="export" variants={tabVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }}>
             <ExportOptions result={result} />
           </motion.div>
         )}
