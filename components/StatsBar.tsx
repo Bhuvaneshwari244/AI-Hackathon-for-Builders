@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { TrendingUp, Code2, Shield, Zap } from 'lucide-react';
 
 interface Stat {
