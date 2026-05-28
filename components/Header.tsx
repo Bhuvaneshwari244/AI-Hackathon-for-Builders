@@ -14,8 +14,8 @@ export default function Header({ onToggleShortcuts }: HeaderProps) {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="border-b sticky top-0 z-50 backdrop-blur-xl"
-      style={{ borderColor: 'var(--border)', background: 'rgba(var(--bg-primary-rgb, 10,10,15), 0.85)' }}
+      className="border-b sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-[rgba(10,10,15,0.85)]"
+      style={{ borderColor: 'var(--border)' }}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
