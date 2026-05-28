@@ -12,19 +12,28 @@ interface Stat {
 }
 
 export default function StatsBar() {
-  const [stats, setStats] = useState<Stat[]>([
-    { label: 'Tests Generated', value: 0, icon: Code2, color: 'text-indigo-400' },
-    { label: 'Security Tests', value: 0, icon: Shield, color: 'text-red-400' },
-    { label: 'Avg Coverage', value: 0, suffix: '%', icon: TrendingUp, color: 'text-green-400' },
-    { label: 'Sessions', value: 0, icon: Zap, color: 'text-yellow-400' },
-  ]);
+  const [stats, setStats] = useState<Stat[]>(() => {
+    // Initialize from localStorage
+    if (typeof window === 'undefined') {
+      return [
+        { label: 'Tests Generated', value: 0, icon: Code2, color: 'text-indigo-400' },
+        { label: 'Security Tests', value: 0, icon: Shield, color: 'text-red-400' },
+        { label: 'Avg Coverage', value: 0, suffix: '%', icon: TrendingUp, color: 'text-green-400' },
+        { label: 'Sessions', value: 0, icon: Zap, color: 'text-yellow-400' },
+      ];
+    }
 
-  useEffect(() => {
-    // Load from localStorage
     try {
       const raw = localStorage.getItem('testgen_history');
       const history = raw ? JSON.parse(raw) : [];
-      if (history.length === 0) return;
+      if (history.length === 0) {
+        return [
+          { label: 'Tests Generated', value: 0, icon: Code2, color: 'text-indigo-400' },
+          { label: 'Security Tests', value: 0, icon: Shield, color: 'text-red-400' },
+          { label: 'Avg Coverage', value: 0, suffix: '%', icon: TrendingUp, color: 'text-green-400' },
+          { label: 'Sessions', value: 0, icon: Zap, color: 'text-yellow-400' },
+        ];
+      }
 
       let totalTests = 0;
       let totalSecurity = 0;
@@ -36,16 +45,21 @@ export default function StatsBar() {
         totalCoverage += entry.result.summary.estimatedCoverage;
       });
 
-      setStats([
+      return [
         { label: 'Tests Generated', value: totalTests, icon: Code2, color: 'text-indigo-400' },
         { label: 'Security Tests', value: totalSecurity, icon: Shield, color: 'text-red-400' },
         { label: 'Avg Coverage', value: Math.round(totalCoverage / history.length), suffix: '%', icon: TrendingUp, color: 'text-green-400' },
         { label: 'Sessions', value: history.length, icon: Zap, color: 'text-yellow-400' },
-      ]);
+      ];
     } catch {
-      // ignore
+      return [
+        { label: 'Tests Generated', value: 0, icon: Code2, color: 'text-indigo-400' },
+        { label: 'Security Tests', value: 0, icon: Shield, color: 'text-red-400' },
+        { label: 'Avg Coverage', value: 0, suffix: '%', icon: TrendingUp, color: 'text-green-400' },
+        { label: 'Sessions', value: 0, icon: Zap, color: 'text-yellow-400' },
+      ];
     }
-  }, []);
+  });
 
   if (stats[3].value === 0) return null;
 

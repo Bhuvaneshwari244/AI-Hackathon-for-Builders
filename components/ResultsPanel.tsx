@@ -73,8 +73,10 @@ export default function ResultsPanel({ result, onShowHistory }: ResultsPanelProp
             whileHover={{ scale: 1.04, transition: { duration: 0.15 } }}
             className="glass rounded-xl p-3 text-center cursor-default"
           >
-            <div className="text-2xl font-bold" style={{ color: color.startsWith('#') ? color : undefined }}
-              {...(!color.startsWith('#') ? { className: `text-2xl font-bold ${color}` } : {})}>
+            <div 
+              className={color.startsWith('#') ? "text-2xl font-bold" : `text-2xl font-bold ${color}`}
+              style={{ color: color.startsWith('#') ? color : undefined }}
+            >
               <AnimatedCounter value={value} suffix={suffix} />
             </div>
             <div className="text-xs text-slate-400 mt-0.5">{label}</div>

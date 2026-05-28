@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp, Copy, Check, Shield, Zap, GitBranch, Box, Activity } from 'lucide-react';
+import { ChevronDown, Copy, Check, Shield, Zap, GitBranch, Box, Activity } from 'lucide-react';
 import { TestCase, TestType, Priority } from '@/lib/types';
 
 const TYPE_CONFIG: Record<TestType, { label: string; className: string; icon: React.ElementType; glow: string }> = {

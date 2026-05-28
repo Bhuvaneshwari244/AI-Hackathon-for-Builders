@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Clock, Trash2, RotateCcw, ChevronRight, X } from 'lucide-react';
+import { useState } from 'react';
+import { Clock, RotateCcw, X } from 'lucide-react';
 import { getHistory, deleteHistoryEntry, clearHistory, HistoryEntry } from '@/lib/storage';
 import { GenerationResult } from '@/lib/types';
 
@@ -15,12 +15,8 @@ const LANG_EMOJI: Record<string, string> = {
 };
 
 export default function HistoryPanel({ onRestore }: HistoryPanelProps) {
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [history, setHistory] = useState<HistoryEntry[]>(() => getHistory());
   const [confirmClear, setConfirmClear] = useState(false);
-
-  useEffect(() => {
-    setHistory(getHistory());
-  }, []);
 
   const handleDelete = (id: string) => {
     deleteHistoryEntry(id);
